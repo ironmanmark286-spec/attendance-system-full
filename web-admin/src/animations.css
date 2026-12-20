@@ -1,133 +1,7 @@
-/* Comprehensive UI Animations */
-
-/* 1. Entrances */
-.fade-in {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.fade-in-up {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.fade-in-down {
-  opacity: 0;
-  transform: translateY(-20px);
-  animation: fadeInDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.slide-in-right {
-  opacity: 0;
-  transform: translateX(30px);
-  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.slide-in-left {
-  opacity: 0;
-  transform: translateX(-30px);
-  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.zoom-in {
-  opacity: 0;
-  transform: scale(0.95);
-  animation: zoomIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.bounce-in {
-  opacity: 0;
-  transform: scale(0.8);
-  animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* 2. Staggered Delays for lists/cards */
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
-.stagger-6 { animation-delay: 0.6s; }
-.stagger-7 { animation-delay: 0.7s; }
-
-/* 3. Continuous/Ambient */
+/* Simple animations and utility classes for Dashboard */
 .float-blob {
   animation: float 8s ease-in-out infinite;
   transform-origin: center;
-}
-
-.pulse {
-  animation: pulse 2.5s ease-in-out infinite;
-}
-
-.pulse-fast {
-  animation: pulseFast 1.5s ease-in-out infinite;
-}
-
-.spin-slow {
-  animation: spin 12s linear infinite;
-}
-
-.glow-breathe {
-  animation: glowBreathe 3s ease-in-out infinite alternate;
-}
-
-/* 4. Hover Effects (interactive elements) */
-.hover-lift {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hover-lift:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 12px 30px -10px var(--primary-light, rgba(99, 102, 241, 0.4));
-  z-index: 10;
-}
-
-.hover-grow {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hover-grow:hover {
-  transform: scale(1.05);
-}
-
-.hover-glow:hover {
-  filter: drop-shadow(0 0 10px var(--primary));
-}
-
-/* 5. Keyframes */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes zoomIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes bounceIn {
-  0% { opacity: 0; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.05); }
-  100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes float {
@@ -138,45 +12,70 @@
   100% { transform: translateY(0) translateX(0); }
 }
 
+.pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
 @keyframes pulse {
   0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.02); opacity: 0.9; }
+  50% { transform: scale(1.03); opacity: 0.9; }
   100% { transform: scale(1); opacity: 1; }
 }
 
-@keyframes pulseFast {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); opacity: 0.8; }
-  100% { transform: scale(1); opacity: 1; }
+.animated-stat { font-weight: 900; font-size: 28px; color: var(--text-main); transition: all 0.2s ease; }
+
+.sparkle { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.6); filter: blur(6px); }
+
+/* Entrance animation for cards */
+.card-entrance { animation: cardIn 560ms cubic-bezier(.2,.9,.2,1) both; }
+@keyframes cardIn {
+  0% { transform: translateY(10px) scale(0.995); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+/* Background slow zoom for depth */
+.bg-zoom { animation: bgZoom 40s linear infinite; }
+@keyframes bgZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }
 
-@keyframes glowBreathe {
-  from { box-shadow: 0 0 10px -5px var(--primary); }
-  to { box-shadow: 0 0 25px 5px var(--primary); }
+/* Small hover float for interactive elements */
+.hover-float { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+.hover-float:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.08); }
+
+/* Stagger utility */
+.stagger > * { opacity: 0; transform: translateY(8px); animation: staggerIn 420ms forwards; }
+.stagger > *:nth-child(1){ animation-delay: 0.06s; }
+.stagger > *:nth-child(2){ animation-delay: 0.12s; }
+.stagger > *:nth-child(3){ animation-delay: 0.18s; }
+.stagger > *:nth-child(4){ animation-delay: 0.24s; }
+.stagger > *:nth-child(5){ animation-delay: 0.30s; }
+@keyframes staggerIn { to { opacity: 1; transform: translateY(0); } }
+
+/* Typing indicator dots */
+.typing { display:flex; gap:6px; align-items:center; }
+.typing span { width:8px; height:8px; background:rgba(255,255,255,0.7); border-radius:50%; opacity:0.6; transform:translateY(0); animation: typingDot 1s infinite; }
+.typing span:nth-child(2){ animation-delay: 0.12s; }
+.typing span:nth-child(3){ animation-delay: 0.24s; }
+@keyframes typingDot { 0%{ transform: translateY(0); opacity:0.6 } 50%{ transform: translateY(-6px); opacity:1 } 100%{ transform: translateY(0); opacity:0.6 } }
+
+/* Respect site reduced-motion toggle: remove all animations/transitions when set */
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  scroll-behavior: auto !important;
 }
 
-/* 6. Utility for stats */
-.animated-stat { 
-  font-weight: 900; 
-  font-size: 28px; 
-  color: var(--text-main); 
-  transition: all 0.2s ease; 
-}
-.sparkle { 
-  position: absolute; 
-  width: 10px; 
-  height: 10px; 
-  border-radius: 50%; 
-  background: rgba(255,255,255,0.6); 
-  filter: blur(6px); 
-}
+/* Parallax blobs container */
+.parallax-container { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.parallax-blob { transition: transform 0.35s cubic-bezier(.2,.9,.2,1), opacity 0.4s; will-change: transform; }
+.parallax-blob[data-depth="0.9"] { filter: blur(120px); }
+.parallax-blob[data-depth="0.6"] { filter: blur(100px); }
+.parallax-blob[data-depth="0.4"] { filter: blur(140px); }
 
-/* Ensure body transitions smoothly for theme toggles */
-body {
-  transition: background-color 0.5s ease, color 0.5s ease;
-}
+/* Utility for subtle entrance on hero */
+.hero-entrance { animation: heroIn 760ms cubic-bezier(.2,.9,.2,1) both; }
+@keyframes heroIn { 0% { transform: translateY(6px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
